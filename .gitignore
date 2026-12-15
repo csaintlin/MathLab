@@ -1,2 +1,5 @@
 /*-preview.png
 /local-server*.log
+/dist/
+/artifacts/
+__pycache__/

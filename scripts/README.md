@@ -1,11 +1,12 @@
-# 共用頁首與頁尾
+# 維護工具
 
-所有頁面沿用圓心角與扇形比例頁的結構。頁首左側顯示單元圖示、名稱和「數學探索室」，右側排列數學入口、目前單元、相關頁面與全螢幕。頁尾左側顯示站名和標語，右側放本頁提示。行動版導覽換行，列印時隱藏頁首與頁尾。
+所有指令均從專案根目錄執行，使用 Python 3.9 以上版本，不需額外套件。
 
-新增頁面時，先提供一個頁首、頁尾與主要內容的 HTML 結構，再把單元資料加入 `sync-page-shell.py` 的 `LESSONS`，並從專案根目錄執行：
+| 指令 | 用途 |
+|---|---|
+| `python scripts/build_site.py` | 檢查來源檔名及連結，將 `src/` 建置到 `dist/`。 |
+| `python scripts/build_site.py --check` | 檢查本機資源引用，以及發布檔案是否與原始碼一致，不修改檔案。 |
+| `python scripts/sync-page-shell.py` | 依 `config/lessons.json` 同步 `src/` 頁面的頁首、頁尾及版型標記。 |
+| `python scripts/sync-page-shell.py --check` | 檢查頁首、頁尾是否需要同步，不修改檔案。 |
 
-```sh
-python3 scripts/sync-page-shell.py
-```
-
-提交更新後的 HTML。部署直接使用 `dist/`，不需要額外執行產生腳本。共用樣式和全螢幕行為分別由 `dist/site-shell.css` 與 `dist/site-shell.js` 維護。
+新增單元先參考 [版型標準](../docs/layout-standard.md)；完整目錄及啟動方式見 [專案說明](../README.md)。

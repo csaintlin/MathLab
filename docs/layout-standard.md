@@ -1,6 +1,6 @@
 # 小小數學所版型標準
 
-新增探索單元時，以 [三角形探索室](../dist/triangle.html) 與 [三角形小挑戰](../dist/triangle-quiz.html) 為母版。首頁保留年級與學期入口的版型，新增單元沿用既有卡片。
+新增探索單元時，以 [三角形探索室](../src/grades/grade-5/triangle/triangle.html) 與 [三角形小挑戰](../src/grades/grade-5/triangle/triangle-quiz.html) 為母版。首頁保留年級與學期入口的版型，新增單元沿用既有卡片。
 
 ## 導覽與練習入口
 
@@ -36,12 +36,13 @@
 | 切換模式 | 沿用 `.activity-tabs`，或用 `aria-pressed` 表示互斥模式的選取狀態。 |
 | 操作圖形 | 方格、色塊與頂點保留教學所需的外觀，並提供可辨識的選取及鍵盤焦點。 |
 
-主要及次要操作按鈕至少 44 px 高。樣式在 `dist/site-shell.css`，新增單元時用共用類別，避免另寫相同用途的行內樣式。
+主要及次要操作按鈕至少 44 px 高。樣式在 `src/shared/styles/site-shell.css`，新增單元時用共用類別，避免另寫相同用途的行內樣式。
 
 ## 新增單元時
 
-1. 在 `scripts/sync-page-shell.py` 的 `LESSONS` 登記探索頁、名稱、年級和練習頁路徑。
-2. 建立探索頁與練習頁，沿用母版結構與 `site-shell.css`、`site-shell.js`。
-3. 執行 `python3 scripts/sync-page-shell.py`，產生頁首、頁尾和 `data-site-layout`。
+1. 在 `config/lessons.json` 的 `lessons` 登記探索頁、名稱、年級和練習頁路徑。
+2. 在 `src/grades/grade-N/單元名稱/` 建立探索頁與練習頁，沿用母版結構與 `site-shell.css`、`site-shell.js`。
+3. 執行 `python scripts/sync-page-shell.py`，產生頁首、頁尾和 `data-site-layout`。
 4. 在首頁所屬年級與學期加入單元卡，核對入口、題數與回到單元的連結。
 5. 發布前用桌面與窄版各檢查一次。確認題型與操作分列、按鈕主次清楚、圖形與題卡無水平溢出，並試做換題、作答、檢查和返回。
+6. 執行 `python scripts/build_site.py`，再執行 `python scripts/sync-page-shell.py --check` 與 `python scripts/build_site.py --check`。只發布產生的 `dist/` 內容，原始碼目錄不直接作為網站根目錄。
